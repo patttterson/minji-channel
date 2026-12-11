@@ -1,0 +1,25 @@
+import { defineConfig } from 'wxt';
+
+// See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
+export default defineConfig({
+    manifest: {
+        name: "MINJI CHANNEL",
+        description: "TETRA CHANNEL QoL features & bug fixes. Source Code: https://github.com/patttterson/minji-channel",
+        browser_specific_settings: {
+            gecko: {
+                data_collection_permissions: { required: ['none'] },
+            },
+        },
+    },
+    modules: ['@wxt-dev/auto-icons'],
+    srcDir: 'src',
+    outDir: 'dist',
+    autoIcons: {
+        // See AutoIconsOptions API documentation:
+        // https://npmx.dev/package-docs/@wxt-dev/auto-icons/v/latest#interface-AutoIconsOptions
+
+        // Use an absolute path to reference an icon outside srcDir.
+        baseIconPath: '../public/icon.svg',
+        developmentIndicator: false,
+    },
+});
