@@ -1,0 +1,1 @@
+export const mePlayer = storage.defineItem('sync:mePlayer', { fallback: '' });

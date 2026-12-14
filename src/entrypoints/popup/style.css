@@ -54,6 +54,26 @@ p {
   font-size: 1.5em;
 }
 
+#me {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-bottom: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  padding: 0.25em 0;
+  outline: none;
+  transition: border-color 0.1s;
+}
+
+#me:focus {
+  border-bottom-color: #ff6ec7;
+}
+
+#me::placeholder {
+  color: inherit;
+  opacity: 0.3;
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;

@@ -11,7 +11,7 @@ declare global {
 }
 
 export default defineContentScript({
-  matches: ['https://ch.tetr.io/u/*/league'],
+  matches: ['https://ch.tetr.io/*'],
   runAt: 'document_start',
   world: 'MAIN',
   main() {

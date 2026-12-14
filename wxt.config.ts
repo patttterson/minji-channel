@@ -10,6 +10,7 @@ export default defineConfig({
                 data_collection_permissions: { required: ['none'] },
             },
         },
+        permissions: ['storage'],
     },
     modules: ['@wxt-dev/auto-icons'],
     srcDir: 'src',
