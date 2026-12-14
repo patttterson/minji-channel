@@ -55,17 +55,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${{ steps.version.outputs.tag }}" dist/*.zip --target "$GITHUB_SHA" --generate-notes
 
-      # - name: Submit to stores
-      #   if: steps.version.outputs.new == 'true'
-      #   run: |
-      #     pnpm wxt submit \
-      #       --chrome-zip dist/*-chrome.zip \
-      #       --firefox-zip dist/*-firefox.zip --firefox-sources-zip dist/*-sources.zip
-      #   env:
-      #     CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
-      #     CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
-      #     CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
-      #     CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+      - name: Submit to Chrome Web Store
+        if: steps.version.outputs.new == 'true'
+        run: pnpm wxt submit --chrome-zip dist/*-chrome.zip
+        env:
+          CHROME_API_VERSION: v2
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
+          CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY }}
+
+      # Firefox: once approved, add to the submit command above:
+      #   --firefox-zip dist/*-firefox.zip --firefox-sources-zip dist/*-sources.zip
+      # and these env vars:
       #     FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
       #     FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
       #     FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}

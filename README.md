@@ -13,5 +13,5 @@ A Quality-of-Life browser extension for [TETRA CHANNEL](https://ch.tetr.io).
 - [x] Scoreflow zoom fixes
 - [x] Scoreflow horizontal scrolling
 - [x] Shortcut to my own profile
+- [x] Favorited Players
 - [ ] Highlight matches currently in zoom range
-- [ ] Pinned/Favorited Players

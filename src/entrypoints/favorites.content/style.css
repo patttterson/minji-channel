@@ -1,0 +1,61 @@
+#profile_banner:not(.hidden) ~ #breadcrumbs .crumb_right svg {
+    filter: drop-shadow(0px 2px 4px #0008);
+}
+#favorites_holder > h1 {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 0.3em;
+}
+#favorites_add {
+    margin-left: auto;
+    width: 6em;
+    font: inherit;
+    font-size: 0.9em;
+    color: #A3D391;
+    text-align: right;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #0000;
+    outline: none;
+    padding: 0;
+    transition: 0.1s border-bottom;
+}
+#favorites_add::placeholder { color: #A3D391; opacity: 0.5; }
+#favorites_add:focus { border-bottom-color: #A3D391; }
+#favorites_add:focus::placeholder { color: transparent; }
+#favorites_add.error { border-bottom-color: #B12424; }
+
+#favorites_holder .user-tooltip {
+    position: relative;
+    display: block;
+    width: auto;
+    margin-top: 10px;
+    transform: none;
+    animation: none;
+    pointer-events: auto;
+    z-index: auto;
+    color: inherit;
+    text-decoration: none;
+    transition: 0.1s filter;
+}
+#favorites_holder .user-tooltip:hover { filter: brightness(1.2); }
+#favorites_holder .user-tooltip .tooltip-banner { width: 100%; }
+#favorites_holder .user-tooltip h2,
+#favorites_holder .user-tooltip h1 { top: 15px; }
+#favorites_holder .user-tooltip h1 { left: auto; text-align: right; }
+
+#favorites_modes {
+    margin-left: 1em;
+    font-size: 0.7em;
+    color: #3C5D37;
+    user-select: none;
+    position: relative;
+    top: -0.15em;
+}
+#favorites_modes a { cursor: pointer; color: #3C5D37; transition: 0.1s color; }
+#favorites_modes a:hover { color: #9CCA95; }
+#favorites_modes a.active { color: #A3D391; }
+.favorites_compact h1 img { height: 1em; vertical-align: -10%; margin-right: 0.25em; }
+.favorites_compact h1 span { color: #5C8456; font-weight: 500; }
+#favorites_holder .user-tooltip .tooltip-banner ~ h2,
+#favorites_holder .user-tooltip .tooltip-banner ~ h1 { text-shadow: 0 0 4px #000, 0 1px 2px #000; }

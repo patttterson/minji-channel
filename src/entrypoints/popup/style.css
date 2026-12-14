@@ -69,6 +69,10 @@ p {
   border-bottom-color: #ff6ec7;
 }
 
+#me::spelling-error {
+  text-decoration: none;
+}
+
 #me::placeholder {
   color: inherit;
   opacity: 0.3;
