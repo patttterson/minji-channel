@@ -60,6 +60,11 @@ jobs:
         run: pnpm wxt submit --chrome-zip dist/*-chrome.zip
         env:
           CHROME_API_VERSION: v2
+          CHROME_SKIP_SUBMIT_REVIEW: false
+          CHROME_CANCEL_PENDING: true
+          CHROME_SKIP_REVIEW: false
+          CHROME_PUBLISH_TYPE: DEFAULT_PUBLISH
+          CHROME_DEPLOY_PERCENTAGE: 100
           CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
           CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
           CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
