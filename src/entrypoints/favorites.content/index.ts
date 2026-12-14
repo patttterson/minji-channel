@@ -22,16 +22,20 @@ export default defineContentScript({
       star.style.marginRight = "0.5em";
       star.style.userSelect = "none";
 
-      const glyph = document.createElement("span");
-      glyph.style.fontSize = "1.3em";
-      glyph.style.verticalAlign = "-5%";
-      star.append(glyph);
-
-      const STAR_PATH = "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z";
+      const SVG = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(SVG, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("style", "height:1em;vertical-align:-10%;margin-top:-1em");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linejoin", "round");
+      const path = document.createElementNS(SVG, "path");
+      path.setAttribute("d", "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z");
+      svg.append(path);
+      star.append(svg);
 
       const render = (l: typeof list) => {
-        const fav = l.some(f => f.id === id);
-        star.innerHTML = `<svg viewBox="0 0 24 24" style="height:1em;vertical-align:-10%;margin-top:-1em" fill="${fav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${STAR_PATH}"/></svg>`
+        svg.setAttribute("fill", l.some(f => f.id === id) ? "currentColor" : "none");
       };
       render(list);
       favorites.watch(l => render(l));
@@ -59,7 +63,9 @@ export default defineContentScript({
     const card = document.createElement("div");
     card.className = "card";
     card.id = "favorites_holder";
-    card.innerHTML = "<h1>FAVORITES</h1>";
+    const title = document.createElement("h1");
+    title.textContent = "FAVORITES";
+    card.append(title);
     const list = document.createElement("div");
 
     const add = document.createElement("input");
@@ -93,8 +99,14 @@ export default defineContentScript({
     cardsBtn.onclick = () => setCompact(false);
     listBtn.onclick = () => setCompact(true);
 
-    card.querySelector("h1")!.append(modes, add);
-    list.innerHTML = "<p>LOADING...</p>";
+    const message = (text: string) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      list.replaceChildren(p);
+    };
+
+    title.append(modes, add);
+    message("LOADING...");
     card.append(list);
     twitch.before(card);
 
@@ -102,7 +114,7 @@ export default defineContentScript({
       const favs = await favorites.getValue();
       if (!favs.length) {
         rows = [];
-        list.innerHTML = "<p>Star a player on their profile, or add one above.</p>";
+        message("Star a player on their profile, or add one above.");
         draw();
         return;
       }

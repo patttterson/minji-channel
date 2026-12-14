@@ -7,6 +7,7 @@ export default defineConfig({
         description: "TETRA CHANNEL QoL features & bug fixes. Source Code: https://github.com/patttterson/minji-channel",
         browser_specific_settings: {
             gecko: {
+                id: '{bbd0c599-746a-422c-b5a9-9b286ee2968a}',
                 data_collection_permissions: { required: ['none'] },
             },
         },
